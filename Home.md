@@ -15,6 +15,6 @@ Bienvenidos al curso: Introducción al Internet de las Cosas con Arduino y Raspb
 
 ## ¿Donde encontramos el IoT?
 
-![](https://d3i71xaburhd42.cloudfront.net/15805e20bc88088ee8b104639c491f6c72d5a135/2-Figure1-1.png) 
+![Campos de aplicación del IoT](/img/iot_application_fields.png) 
 
 
