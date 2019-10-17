@@ -1,4 +1,4 @@
-Bienvenidos al curso: Introducción al Internet de las Cosas con Arduino y Raspberry Pi
+﻿Bienvenidos al curso: Introducción al Internet de las Cosas con Arduino y Raspberry Pi
 
 # ¿Que es IoT / IoE?
 
@@ -15,6 +15,8 @@ Bienvenidos al curso: Introducción al Internet de las Cosas con Arduino y Raspb
 
 ## ¿Donde encontramos el IoT?
 
-![Campos de aplicación del IoT](/img/iot_application_fields.png) 
+local path
+![](IoT%20Fields.png)
+
 
 
