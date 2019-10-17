@@ -15,7 +15,6 @@
 
 ## ¿Donde encontramos el IoT?
 
-local path
 ![](IoT%20Fields.png)
 
 
