@@ -132,7 +132,7 @@ Debe calcular la corriente que pasa por el circuito, y luego medirla con un ampe
 
 
 ---
-### Programación simulada de Arduino - TINKERCAD
+### Heramienta de simulacion de circuitos y Arduino: TINKERCAD
 
 Para conocer la forma en que se programa la placa Arduino iniciamos utilizando una herramienta en linea de simulación de circuitos llamada Tinkercad [www.tinkercad.com](www.tinkercad.com) de Autodesk.
 
@@ -147,25 +147,34 @@ NOTA: *Se recomienda colocar el idioma en ingles, ya que las traducciones de los
 
 ![](programacion_bloques.png)
 
-
-
->  ***Ejercicio No 1***
+>  **EJERCICIO**
 >   
 >  Abrir una cuenta en Thinkercad y crear el eprimer circuito y programa de Arduino: Encender y Apagar un led (Hola Mundo)
 
-
-
-> **Ejercicio No 2**
+> **EJERCICIO**
 >  
-> Crear un cuircuito y programa que encienda y apague dos led de forma alterna, es decir; enciende uno, apaga otro, apaga el primero, enciende el segundo, sucesivamente.
+> Crear un circuito y programa que encienda y apague dos led de forma alterna, es decir; enciende uno, apaga otro, apaga el primero, enciende el segundo, sucesivamente.
 
 
-
-###  PROGRAMA CON LA PLACA ARDUINO
-
-#### Preparación
+##  Preparación para iniciar con la placa Arduino
 
 * Descargar e Instalar el Software [Arduino IDE ](https://www.arduino.cc/en/Main/Software)
 * Conectar el Arduino con el cable USB
 * Instalar drivers (si fuera necesario)
 * Verificar placa con Arduino IDE
+
+## Salidas Digitales
+
+Ejemplo # 1: Hola Mundo con Arduino (Parpadeo de un Led)
+Nuestro primer ejemplo en Arduino, será el tradicional Hola Mundo, en programación de HW esto consiste en encender y apagar un LED.
+
+Circuito
+![](https://user-images.githubusercontent.com/8517951/31855389-8f48ba48-b667-11e7-95c1-ef61da981ad1.png)
+
+Codigo (Sketch)
+[Codigo](https://github.com/CarlosLRamirez/Hackaton-IoT/blob/master/Leccion1.HolaMundo/Leccion1.HolaMundo.ino)
+
+
+
+
+
