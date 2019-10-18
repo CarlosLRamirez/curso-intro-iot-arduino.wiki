@@ -1,4 +1,4 @@
-﻿# Introducción al Internet de las Cosas con Arduino y Raspberry Pi
+﻿# Introducción al Internet de las Cosas
 
 ## ¿Que es IoT / IoE?
 
@@ -6,26 +6,26 @@
 
 **Internet de Todo:** consiste en reunir personas, procesos, datos y cosas para conseguir que las conexiones de red sean más pertinentes y valiosas que nunca, convirtiendo la información en acciones que creen nuevas capacidades, experiencias más ricas y oportunidades económicas sin precedentes para las empresas, las personas y los países”, (Cisco, 2013).
 
-### ¿Porque necesitamos el IoT/IoE?
+## ¿Porque necesitamos el IoT/IoE?
 * Queremos recibir más datos
 * Queremos controlar cosas
 * Queremos automatizar todo
 * Queremos hacer cosas más rápido
 * Queremos tomar mejor decisiones
 
-### ¿Donde encontramos el IoT?
+## ¿Donde encontramos el IoT?
 
 ![](IoT%20Fields.png)
 
-### Componentes de IoT
+## Componentes de IoT
 * Sensor
 * Controlador
 * Actuador
 ---
 
-## Introducción a la programación de Arduino
+# Introducción a la programación de Arduino
 
-### ¿Qué es Arduino?
+## ¿Qué es Arduino?
 
 * Plataforma open-source (codigo abierto) para la creación de proyectos electrónicos mediante hardware y software.
 * Tarjeta de Desarrollo basada en Microcontrolador.
@@ -37,7 +37,7 @@
 
 ![](https://a.pololu-files.com/picture/0j7808.1200.jpg?810c5e85aeb9493d9ec9fed8abe68464)
 
-### Arduino Uno
+## Placa de Arduino Uno
 
 La arduino Uno es una placa de desarrollo basada en un microcontrolador Atmega328. Tiene 14 pines de entrada/salida digital (de los cuales 4 pueden ser utilizados para salidas PWM), 6 entradas análogas, un resonador cerámico de 16 MHz, un conector para USB tipo hembra, un Jack para fuente de Poder, un conector ICSP y un botón reset.
 
@@ -71,15 +71,14 @@ La arduino Uno es una placa de desarrollo basada en un microcontrolador Atmega32
 ![](arduino-Pinout.jpg)
 
 ----
-### REPASO DE CONOCIMIENTOS PREVIOS
 
-#### Conceptos Basicos de Electricidad 
+## Conceptos básicos de electrónica 
 
-##### El circuito eléctrico
+### El circuito eléctrico
 
 ![](Circuito%20Electrico.png)
 
-##### Voltaje, Corriente y Resistencia
+### Voltaje, Corriente y Resistencia
     
 **Voltaje** se define como la cantidad de energía potencial entre dos puntos de un circuito. Uno punto tiene más carga que otro. La diferencia de carga entre los puntos se llama voltaje. El voltaje de mide en Voltios (V).
 
@@ -89,7 +88,7 @@ La arduino Uno es una placa de desarrollo basada en un microcontrolador Atmega32
 
 ![](Volt%20Amp%20Ohm.jpg)
 
-##### La Ley de Ohm
+## La Ley de Ohm
 
 El voltaje, la corriente y la resistencia estan relacionadas mediante la ley de Ohm
 
@@ -97,7 +96,7 @@ El voltaje, la corriente y la resistencia estan relacionadas mediante la ley de 
 
 V= voltaje, I= corriente, R= resistencia
 
-#### Señal Digital Vs. una Señal Analógico 
+## Señal Digital Vs. Señal Analógica
 
 Una señal Digital unicamente puede tener dos estados o dos valores, por ejemplo estos estados pueden ser "Encendido" o "Apagado", "Abierto" o  "Cerrado", "ON" o "OFF", "Verdadero" o "Falso", generalmente los representamos con los digitos 1 y 0, los cuales llamamos *bits*.
 
@@ -105,9 +104,26 @@ Una señal Analógica, puede tomar cualquier valor existente dentro de un rango 
 
 ![](analog%20vs%20digital.png)
 
-#### Uso del Protoboard
+## Uso del Protoboard
 
 ![](http://1.bp.blogspot.com/_aiR9rtM3pn4/S7-7-00AqzI/AAAAAAAAAE0/KsKB3jdUKZ0/s1600/protoboard.bmp)
+
+
+## Codigo de colores de las Resistencias
+
+![](codigo%20colores.png)
+
+```plaintext
+EJERCICIO
+
+Crear un pequeño circuito eléctrico, utilizando un LED, una resistencia de 220 ohm, y un boton pulsador en serie, utilizaremos la placa de Arduino UNO unicamente como fuente de energía.
+Debe calcular la corriente que pasa por el circuito, y luego medirla con un amperimetro y comparar ambos valores.`
+```
+
+
+
+
+
 
 ---
 ### Programación simulada de Arduino - TINKERCAD
@@ -139,7 +155,7 @@ NOTA: *Se recomienda colocar el idioma en ingles, ya que las traducciones de los
 
 
 
-### PRIMER PROGRAMA CON LA PLACA ARDUINO
+###  PROGRAMA CON LA PLACA ARDUINO
 
 #### Preparación
 
