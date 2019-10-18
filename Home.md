@@ -116,36 +116,21 @@ Una señal Analógica, puede tomar cualquier valor existente dentro de un rango 
 
 >EJERCICIO
 >
->Crear un pequeño circuito eléctrico, utilizando un LED, una resistencia de 220 ohm, y un boton pulsador en serie, utilizaremos la placa de Arduino UNO unicamente >como fuente de energía.
->Debe calcular la corriente que pasa por el circuito, y luego medirla con un amperimetro y comparar ambos valores.`
+>Crear un pequeño circuito eléctrico, utilizando un LED, una resistencia de 220 ohm, y un boton pulsador en serie, utilizaremos la placa de Arduino UNO unicamente como fuente de energía.
+>Debe calcular la corriente que pasa por el circuito, y luego medirla con un amperimetro y comparar ambos valores.
 
-```plaintext
-EJERCICIO
-
-Crear un pequeño circuito eléctrico, utilizando un LED, una resistencia de 220 ohm, y un boton pulsador en serie, utilizaremos la placa de Arduino UNO unicamente >como fuente de energía.
-Debe calcular la corriente que pasa por el circuito, y luego medirla con un amperimetro y comparar ambos valores.
-```
-
-
-
-
-
-
----
 ### Heramienta de simulacion de circuitos y Arduino: TINKERCAD
 
 Para conocer la forma en que se programa la placa Arduino iniciamos utilizando una herramienta en linea de simulación de circuitos llamada Tinkercad [www.tinkercad.com](www.tinkercad.com) de Autodesk.
 
 Tinkercad nos permite simular el funcionamiento de la placa Arduino UNO, así como la creación de circuitos utilizando componentes comunes como resistencias, pulsadores, LEDs, etc..
 
-![](arduino%20tinkercad.png)
-
 Ademas Tinkercad nos permite crear programas mediante la union bloques, lo cual es de mucha ayuda para comprender la logica de la programación.
 
 NOTA: *Se recomienda colocar el idioma en ingles, ya que las traducciones de los bloques suelen ser un poco confusas.*
 
 
-![](programacion_bloques.png)
+![Programacion por bloques](programacion_bloques.png)
 
 >  **EJERCICIO**
 >   
@@ -166,6 +151,7 @@ NOTA: *Se recomienda colocar el idioma en ingles, ya que las traducciones de los
 ## Salidas Digitales
 
 EJEMPLO: Hola Mundo con Arduino (Parpadeo de un Led)
+
 Nuestro primer ejemplo en Arduino, será el tradicional Hola Mundo, en programación de HW esto consiste en encender y apagar un LED.
 
 Circuito
@@ -173,9 +159,25 @@ Circuito
 
 Codigo (Sketch)
 
+```c++
+Ejemplo salidas digitales -  Hola Mundo
 
+// La rutina setup se ejecuta cuando encendemos el Arduino, 
+// o presionamos el boton de reset:
+void setup() {
+  // inicializa el pin 10 como SALIDA (OUTPUT)
+  pinMode(10, OUTPUT);
+}
 
+//La rutina loop se ejecuta una y otra vez, de forma infinita:
+void loop() {
+  digitalWrite(10, HIGH);   // Enciente el LED (voltaje HIGH)
+  delay(1000);               // espera un segundo
+  digitalWrite(10, LOW);    // Apaga el LED (voltaje LOW)
+  delay(1000);               // espera un segundo
+}
 
+```
 
-
+hola hola
 
