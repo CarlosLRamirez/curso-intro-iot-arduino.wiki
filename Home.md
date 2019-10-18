@@ -165,14 +165,28 @@ NOTA: *Se recomienda colocar el idioma en ingles, ya que las traducciones de los
 
 ## Salidas Digitales
 
-Ejemplo # 1: Hola Mundo con Arduino (Parpadeo de un Led)
+EJEMPLO: Hola Mundo con Arduino (Parpadeo de un Led)
 Nuestro primer ejemplo en Arduino, será el tradicional Hola Mundo, en programación de HW esto consiste en encender y apagar un LED.
 
 Circuito
 ![](https://user-images.githubusercontent.com/8517951/31855389-8f48ba48-b667-11e7-95c1-ef61da981ad1.png)
 
 Codigo (Sketch)
-[Codigo](https://github.com/CarlosLRamirez/Hackaton-IoT/blob/master/Leccion1.HolaMundo/Leccion1.HolaMundo.ino)
+
+`// La rutina setup se ejecuta cuando encendemos el Arduino, `
+`// o presionamos el boton de reset:`
+`void setup() {`
+  `// inicializa el pin 10 como SALIDA (OUTPUT)`
+  `pinMode(10, OUTPUT);`
+`}`
+
+`//La rutina loop se ejecuta una y otra vez, de forma infinita:`
+`void loop() {`
+  `digitalWrite(10, HIGH);   // Enciente el LED (voltaje HIGH)`
+  `delay(1000);               // espera un segundo`
+  `digitalWrite(10, LOW);    // Apaga el LED (voltaje LOW)`
+  `delay(1000);               // espera un segundo`
+`}`
 
 
 
