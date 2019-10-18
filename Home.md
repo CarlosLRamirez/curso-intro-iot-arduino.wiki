@@ -119,10 +119,13 @@ Una señal Analógica, puede tomar cualquier valor existente dentro de un rango 
 >Crear un pequeño circuito eléctrico, utilizando un LED, una resistencia de 220 ohm, y un boton pulsador en serie, utilizaremos la placa de Arduino UNO unicamente >como fuente de energía.
 >Debe calcular la corriente que pasa por el circuito, y luego medirla con un amperimetro y comparar ambos valores.`
 
->EJERCICIO
->
->Crear un pequeño circuito eléctrico, utilizando un LED, una resistencia de 220 ohm, y un boton pulsador en serie, utilizaremos la placa de Arduino UNO unicamente >como fuente de energía.
->Debe calcular la corriente que pasa por el circuito, y luego medirla con un amperimetro y comparar ambos valores.`
+```plaintext
+EJERCICIO
+
+Crear un pequeño circuito eléctrico, utilizando un LED, una resistencia de 220 ohm, y un boton pulsador en serie, utilizaremos la placa de Arduino UNO unicamente >como fuente de energía.
+Debe calcular la corriente que pasa por el circuito, y luego medirla con un amperimetro y comparar ambos valores.
+```
+
 
 
 
