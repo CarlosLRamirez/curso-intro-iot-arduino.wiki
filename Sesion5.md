@@ -1,3 +1,4 @@
+
 # Arduino: Puerto Serial
 
 En la Ejemplo anterior enviamos los datos analogicos leidos por el Arduino hacia la PC por medio del puerto serial, ahora vamos a aprender más cosas sobre el puerto serial, por ejemplo como recibir en mensaje enviado desde la PC para controlar cosas como el encendido de un LED.
@@ -64,3 +65,46 @@ Por medio del puerto serie, tambien podemos leer los datos recibidos y ejecutar 
 
 En el siguiente ejemplo vamos leer un caracter recibido por el puerto serial, y encender el LED integrado en caso se reciba la letra "e" , o apagar en caso se reciba la letra "a".
 
+#### Conexion (circuito)
+
+No es necesaria ningun circuito, unicamente tener el Arduino conectado a la computadora por el cable USB
+
+#### Programa en Bloques
+
+![](leer-puerto-serial.png)
+
+#### Codigo
+
+```cpp
+int caracter = 0;
+
+void setup()
+{
+  Serial.begin(9600);
+
+  pinMode(13, OUTPUT);
+}
+
+void loop()
+{
+  if (Serial.available() >= 1) {
+    caracter = Serial.read();
+    if (caracter == 101) {
+      digitalWrite(13, HIGH);
+    }
+    if (caracter == 97) {
+      digitalWrite(13, LOW);
+    }
+    Serial.println(caracter);
+  }
+  delay(10); // Delay a little bit to improve simulation performance
+}
+```
+
+### Reto No. 1
+
+### Reto No. 2
+
+### Reto No. 3
+
+### Reto No. 4
