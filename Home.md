@@ -8,7 +8,7 @@ Este material se irá actualizando, a lo largo que vayamos avanzando en el curso
 
 Sesion # 1:
 
-* [Introducción al Internet de las Cosas](Sesion1.md)
+* [Introducción al Internet de las Cosas](Sesion1)
 
 Sesion # 2: 
 * [Introducción a Arduino](Sesion2.md/#introducci%C3%B3n-a-la-programaci%C3%B3n-de-arduino)
