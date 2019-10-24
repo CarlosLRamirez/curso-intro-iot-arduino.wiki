@@ -1,11 +1,12 @@
+# Sesion No. 5
 
 # Arduino: Puerto Serial
 
-En la Ejemplo anterior enviamos los datos analogicos leidos por el Arduino hacia la PC por medio del puerto serial, ahora vamos a aprender más cosas sobre el puerto serial, por ejemplo como recibir en mensaje enviado desde la PC para controlar cosas como el encendido de un LED.
+En el ejemplo anterior enviamos los datos analogicos leidos por el Arduino hacia la PC por medio del puerto serial, ahora vamos a aprender más cosas sobre el puerto serial; por ejemplo como recibir en mensaje enviado desde la PC para controlar cosas como el encendido de un LED.
 
 ## Envio de datos por el puerto serial
 
-En el ejemplo de entrada analógicos, enviamos el valor leido por un pin de entrada analógico hacia el puerto serial, y lo observamos desde nuestra computadora por el monitor serie que viene incluido en el Arduino IDE.
+Por el puerto serie podemos enviar caracteres, los cuales en realidad son convertidos en codigo [ASCII](https://www.ascii-code.com) antes de ser enviados por el puerto serial, en forma de bits.
 
 ### Ejemplo
 
@@ -56,6 +57,12 @@ void loop()
 
 ![](conteo-serie.gif)
 
+### Reto No. 1
+Modifique el codigo para enviar solo numeros pares del uno al 20.
+
+### Reto No. 2
+Modifique el programa para que envie los numeros de 1 hasta 20 de forma ascendente y luego continue de forma descendente, es decir, ..19, 18, 17... hasta regresar a 1, y continue sucesivamente.
+
 
 ## Recepción de datos por el puerto serial
 
@@ -101,10 +108,72 @@ void loop()
 }
 ```
 
-### Reto No. 1
-
-### Reto No. 2
-
 ### Reto No. 3
+Modifique el codigo del ejemplo, para que trabaje con los caracteres "1" para encender, y "0" para apagar.
 
 ### Reto No. 4
+Modifique el codigo del ejemplo, para que en caso se reciba un caracter diferente a "e" o "a", devuelva un mensaje por el puerto serial indicando "caracter incorrecto"
+
+### Reto No. 5
+Cree un circuito que al recibir por medio del puerto serie los numero del "1" al "3", cambie el estado de tres leds diferente. 
+
+Es decir, si recibe un "1", y el primer LED esta apagado, que lo encienda, pero si esta encendido, que lo apague.
+
+Lo mismo al recibir un "2" con un segundo LED y al recibir "3" con un tercer LED.
+
+Al recibir una "x" debe apagar todos los LED, independientemente del estado de los mismos.
+
+En caso recibir un caracter diferente, se debe recibir por el puerto serie un mensaje indicando que el caracter es incorrecto.
+
+### Reto No. 6
+Conecte dos Arduinos por el puerto serial, y haga un circuito que al presionar un boton en el Arduino 1, este le envíe un caracter al Arduino 2, el Arduino 2 al recibir ese caracter especifico debe encender un LED.
+
+PISTA: investigue el uso de los pines 0 y 1 en el Arduino UNO
+
+---
+
+# Arduino: Fotocelda
+
+Una fotocelda o fotoresistencia, como su nombre lo dice, varía su valor según la luz que recibe. El valor de resistencia es muy alto en la oscuridad y puede llegar hasta 150 Ω en plena luz.
+
+Para poder convertir este valor de resistencia variable de modo que podamos medirlo con Arduino, debemos convertirlo a un voltaje. Esto lo podemos hacer en combinación con una resistencia de valor fijo. 
+
+![](fotocelda-arduino.png)
+
+La resistencia y la fotocelda en conjunto actúan como un potenciómetro. Cuando la luz es muy alta, la resistencia en la fotocelda es muy baja comparada con el valor de la resistencia fija, lo que es similar a que si un potenciómetro estuviera en su valor máximo.
+
+Cuando la fotocelda se encuentra en la oscuridad, la resistencia toma un valor alto comparado con la resistencia fija, lo que es similar a un potenciómetro girado a GND.
+
+## EJEMPLO
+
+### Conexion (Circuito)
+
+![](Leccion6.Fotocelda.png)
+
+### Programa en bloques
+
+Los bloques y el codigo es el mismo utilizado para leer un valor analógico
+![](arduino-fotocelda-bloques.png)
+
+### Codigo
+
+```cpp
+void setup()
+{
+  pinMode(A0, INPUT);
+  Serial.begin(9600);
+
+}
+
+void loop()
+{
+  Serial.println(analogRead(A0));
+  delay(1000); // Wait for 1000 millisecond(s)
+}
+```
+
+### Reto No. 1
+Crear un circuito que detecte dos niveles de luz (dia y noche). Y cambie el color en un LED RGB según lo que detecte.
+
+
+# Arduino: Sensor Ultrasonico
