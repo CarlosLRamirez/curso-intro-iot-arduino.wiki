@@ -95,6 +95,9 @@ Modificar el codigo para que la luz se encienda por 100 milisegundos y se apage 
 Crear un circuito y programa que encienda y apague dos led de forma alterna, es decir; enciende el primero, apaga el segundo, apaga el primero, enciende el segundo, sucesivamente.
 
 ### RETO No. 3
+Crear el circuito y programa para hacer un semaforo, debe de permanecer en verde, luego parpadear 5 veces antes de pasar a amarillo, y luego pasar a rojo, luego iniciar la secuencia nuevamente. 
+
+### RETO No. 4
 Con varios LEDS, crear el efecto "Kit El Auto fantastico"
 
 ![](efecto%20kit.gif)
