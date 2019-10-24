@@ -16,8 +16,8 @@ Sesion # 2:
 * [Conceptos Basicos de Electronica](Sesion2#conceptos-b%C3%A1sicos-de-electr%C3%B3nica)
 
 Sesion # 3:
-* [Arduino: Salidas Digitales](Sesion3#arduino:-salidas-digitales)
-* [Arduino: Entradas Digitales](Sesion3#arduino:-entradas-digitales)
+* [Arduino: Salidas Digitales](Sesion3#arduino-salidas-digitales)
+* [Arduino: Entradas Digitales](Sesion3#arduino-entradas-digitales)
 
 Sesion # 4:
 * Arduino: Entradas Analógicas
