@@ -231,7 +231,7 @@ Para obtener el valor en °C a partir del valor medido por la entrada analogica 
 
 # Conexión
 
-![](arduino-lm35-sensortemperatura.png)
+![](arduino-lm35-SensorTemp.png)
 
 # Codigo
 
