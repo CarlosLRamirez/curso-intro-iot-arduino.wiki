@@ -25,8 +25,11 @@ Sesion # 4:
 
 Sesion # 5:
 * [Arduino: Puerto Serial](Sesion5#arduino-puerto-serial)
-* [Arduino: Fotocelda](Sesion5#arduino-fotocelda)
-* [Arduino: Sensor Ultrasonico](Sensor5#arduino-sensor-ultrasonico)
+
+Sesion # 6:
+* [Arduino: Uso de funciones](Sesion6#arduino-uso-de-funciones)
+* [Arduino: Fotocelda](Sesion6#arduino-fotocelda)
+* [Arduino: Sensor Ultrasonico](Sensor6#arduino-sensor-ultrasonico)
 
 
 
