@@ -177,3 +177,13 @@ Crear un circuito que detecte dos niveles de luz (dia y noche). Y cambie el colo
 
 
 # Arduino: Sensor Ultrasonico
+
+En este ejemplo vamos a aprender a utilizar librerías con Arduino.  Las librerías son muy útiles y nos permiten reutilizar codigo más complejo, lo cual nos facilita mucho el trabajo.  En este ejemplo vamos utilizar la librería NewPing, la cual se puede descargar aqui. Para más información y código de ejemplo de la librería seguir este enlace.
+
+Para inicializar el sensor, utilizamos el método constructor, indicando la entrada donde está cableado el pin de disparo, así como el de respuesta, el parámetro max_cm_distance es opcional. 
+
+`NewPing sonar(trigger_pin, echo_pin [, max_cm_distance]);`
+
+Para obtener la lectura de distancia del sensor, utilizamos el metodo sonar.ping_cm() incluido en la librería.
+
+sonar.ping_cm();
