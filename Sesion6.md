@@ -213,3 +213,70 @@ void loop() {
 
 
 
+# Arduino: Sensor de Temperatura LM35
+
+En esta Ejemplo vamos a aprender a utilizar el sensor de temperatura LM35 y el TMP36 los cuales funcionan de manera similar. Este sensor lo alimentamos con 5V y GND, y este devuelve un voltaje analógico el cual es directamente proporcional al valor de temperatura medido en °C, especificamente 10 miliVolts por cada °C. 
+
+Por ejemplo, el sensor LM35, para una temperatura de 30°C nos devuelve en su salida 300mV, es decir 0.3V. 
+
+La diferencia del sensor TMP36 es que este aplica una compensación de 0.5V, es decir que para una temperatura de 30°C, este devolvería 0.8V (0.5V + 0.3V). Lo cual lo debemos de tener en cuenta al momento de calcular la temperatura medida.
+
+Para obtener el valor en °C a partir del valor medido por la entrada analogica del Arduino debemos de aplicar la fórmula siguiente:
+
+> LM35:
+> Temperatura=100*(5*analogRead/1024) 
+
+> TMP36:
+> Temperatura=100*[5*analogRead/1024)-0.5] 
+
+# Conexión
+
+![](arduino-lm35-sensortemperatura.png)
+
+# Codigo
+
+```cpp
+//Sensor de Temperatura LM35 y TMP36 con Arduino
+
+//Usamos el pin A0 como entrada analogica que viene del sensor de temperatura
+int pinSensor =0;
+
+//utilice dcOffset = 0V para el sensor LM35 o 0.5V para el sensor TMP36
+float dcOffset=0.0;
+//float dcOffset=0.5;
+
+
+// La rutina setup se ejecuta cuando encendemos el Arduino, 
+// o presionamos el boton de reset:
+void setup() {
+
+  //analogReference(INTERNAL);
+  Serial.begin(9600); //inicializamos el puerto serial a 9600 baudrate
+  Serial.println("Aprendiendo Internet de las Cosas");
+  Serial.println("Intecap - Centro Tics");
+}
+
+//La rutina loop se ejecuta una y otra vez, de forma infinita:
+void loop() {
+  //leemos el valor analogico del pin A0 y lo guardamos en una variable 
+  int valorSensor  = analogRead(pinSensor); 
+  //escribimos el valor de la variable en el puerto serial
+  Serial.print("Valor del Sensor: ");
+  Serial.print(valorSensor);
+
+  float voltaje = (valorSensor/1024.0) * 5.0 ;
+  Serial.print(", Volts: ");
+  Serial.print(voltaje);
+  
+  float temperatura = (voltaje - dcOffset) * 100.0;
+  Serial.print(", Temperatura en °C: ");
+  Serial.println(temperatura);
+  
+  delay(2000);
+}
+```
+
+
+
+
+
