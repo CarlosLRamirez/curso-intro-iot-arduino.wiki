@@ -104,8 +104,22 @@ Este paso borrará todo el contenido de la SD Card.
 
 
 ---
+# Computación Física con Python
 
+Una de las funciones mas poderosas del Raspberry Pi es la fila de pines del GPIO que se encuentra en orilla superior  de la tarjeta. GPIO significa General-Purpose Input/Output,o Entradas/Salidas de Propósito General. Estos pines son interface físicas entre la Raspberry Pi y el mundo exterior. De una manera simple, puede imagina que son switches que pueden encenderse o apagarse (entradas) o que el Pi puede encender o apagar (salidas).
+
+Los pines del GPIO permiten al Raspberry Pi controlar y monitorear el mundo exterior al ser conectados a circuitos electrónicos. ElPi es 
+
+The GPIO pins allow the Raspberry Pi to control and monitor the outside world by being connected to electronic circuits. The Pi is able to control LEDs, turning them on or off, run motors, and many other things. It’s also able to detect whether a switch has been pressed, the temperature, and light. We refer to this as physical computing.
+
+There are 40 pins on the Raspberry Pi (26 pins on early models), and they provide various different functions.
+
+If you have a RasPiO pin label, it can help to identify what each pin is used for. Make sure your pin label is placed with the keyring hole facing the USB ports, pointed outward
+
+
+---
 
 
 Contenido derivado de la publicación de Raspberry Pi Foundation bajo esta licencia: Creative Commons license. Material original en este [enlace](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up)
 
+https://projects.raspberrypi.org/en/projects?hardware[]=electronic-components
