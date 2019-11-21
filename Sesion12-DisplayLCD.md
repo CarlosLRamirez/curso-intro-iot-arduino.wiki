@@ -244,3 +244,12 @@ while True:
 Si guardamos el script con el nombre *"LCD_16x2_en_Raspberry_pi.py"*, lo ejecutamos con la siguiente instrucción en la linea de comandos
 
 `$ sudo python3 ./LCD_16x2_en_Raspberry_pi.py`
+
+## Control de Pantalla LCD con NODE-RED en Raspberry Pi
+
+El nodo llamado *node-red-node-pilcd*  que permite controlar las pantallas LCD que se basan el el driver Hitachi HD44780 mediante un Raspberry Pi.
+
+![](node-rpi-lcd.png)v
+
+En enlace a la documentación se encuentra <a href="https://flows.nodered.org/node/node-red-node-pilcd" target="_blank">aqui</a>.
+
