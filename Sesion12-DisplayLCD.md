@@ -123,3 +123,124 @@ void loop() {
 
 Enlace a la libreria <a href="https://www.arduino.cc/en/Reference/LiquidCrystal" target="_blank">LiquidCrystal.h</a>
 
+
+## Display LCD 16x2 con Raspberry Pi
+
+El siguiente ejemplo muestra controlar una pantalla LCD 16x2 a traves de Python en la Rapsberry Pi, el programa envía la fecha y la hora, y la dirección IP del RPI para que se muestre en la pantalla.
+
+### Conexión
+
+Este ejemplo aplica para un display de 5V, pero unicamente se envían datos del Rpi a la pantalla, no se leen datos de la memoria hacia el RPI, por lo que el pin RW (read/write) del display se conecta a GND, ya que no se quiere que el display envie 5V a los pines del GPIO del RPI.
+
+
+| LCD                      | RPI                                 |
+|--------------------------|-------------------------------------|
+| pin # 1                  | GND                                 |
+| pin # 2                  | +5V                                 |
+| pin # 3  (Vo)            | al medio de un potenciometro de 10K |
+| pin # 4 (RS)             | GPIO22                              |
+| pin # 5 (RW)             | a GND                               |
+| pin # 6 (EN)             | GPIO17                              |
+| pins # 7, # 8, # 9, # 10 | no conectar                         |
+| pin # 11 (D4)            | GPIO25                              |
+| pin # 12 (D5)            | GPIO24                              |
+| pin # 13 (D6)            | GPIO23                              |
+| pin # 14 (D7)            | GPIO18                              |
+| pin # 15 (LED+)          | +5V                                 |
+| pin # 15 (LED-)          | a GND con una resistencia de 220ohm |
+
+### Paquetes necesarios
+
+**Instalar pip3**
+
+`$ sudo apt-get install python3-pip`
+
+**Instalar la libreria adafruit-blinka**
+
+`$ sudo pip3 install adafruit-blinka`
+
+**Instalar la libreria adafruit-circuitpython-charlcd**
+
+`$ sudo pip3 install adafruit-circuitpython-charlcd`
+
+### Script en Python
+
+```python
+from subprocess import Popen, PIPE
+from time import sleep
+from datetime import datetime
+import board
+import digitalio
+import adafruit_character_lcd.character_lcd as characterlcd
+
+# Modify this if you have a different sized character LCD
+lcd_columns = 16
+lcd_rows = 2
+
+# compatible with all versions of RPI as of Jan. 2019
+# v1 - v3B+
+lcd_rs = digitalio.DigitalInOut(board.D22)
+lcd_en = digitalio.DigitalInOut(board.D17)
+lcd_d4 = digitalio.DigitalInOut(board.D25)
+lcd_d5 = digitalio.DigitalInOut(board.D24)
+lcd_d6 = digitalio.DigitalInOut(board.D23)
+lcd_d7 = digitalio.DigitalInOut(board.D18)
+
+
+# Initialise the lcd class
+lcd = characterlcd.Character_LCD_Mono(lcd_rs, lcd_en, lcd_d4, lcd_d5, lcd_d6,
+                                      lcd_d7, lcd_columns, lcd_rows)
+
+# looking for an active Ethernet or WiFi device
+def find_interface():
+    find_device = "ip addr show"
+    interface_parse = run_cmd(find_device)
+    for line in interface_parse.splitlines():
+        if "state UP" in line:
+            dev_name = line.split(':')[1]
+    return dev_name
+
+# find an active IP on the first LIVE network device
+def parse_ip():
+    find_ip = "ip addr show %s" % interface
+    find_ip = "ip addr show %s" % interface
+    ip_parse = run_cmd(find_ip)
+    for line in ip_parse.splitlines():
+        if "inet " in line:
+            ip = line.split(' ')[5]
+            ip = ip.split('/')[0]
+    return ip
+
+# run unix shell command, return as ASCII
+def run_cmd(cmd):
+    p = Popen(cmd, shell=True, stdout=PIPE)
+    output = p.communicate()[0]
+    return output.decode('ascii')
+
+# wipe LCD screen before we start
+lcd.clear()
+
+# before we start the main loop - detect active network device and ip address
+sleep(2)
+interface = find_interface()
+ip_address = parse_ip()
+
+while True:
+
+    # date and time
+    lcd_line_1 = datetime.now().strftime('%b %d  %H:%M:%S\n')
+
+    # current ip address
+    lcd_line_2 = "IP " + ip_address
+
+    # combine both lines into one update to the display
+    lcd.message = lcd_line_1 + lcd_line_2
+
+    sleep(2)
+```
+
+### Ejecutar el codigo
+
+Si guardamos el script con el nombre *"LCD_16x2_en_Raspberry_pi.py"*, lo ejecutamos con la siguiente instrucción en la linea de comandos
+
+`$ sudo python3 ./LCD_16x2_en_Raspberry_pi.py`
